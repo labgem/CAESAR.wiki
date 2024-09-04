@@ -38,9 +38,10 @@ Phylogeny options:
   -r , --reduce       1: Builds the tree using only the representative sequences of each cluster, 0: uses all the sequences [default: 1]
 
 Required if --start equals to 'filter', 'clustering' or 'selection':
-  Could be a directory containing blastp tsv outputs if 'filter'
+  if starts is 'filter', could be a directory containing data from blastp/hmmsearch, or directly an output file from blastp/hmmsearch
+  if starts is 'clustering' or 'selection', the given must be a filtered data file from the filter step (or with the same format)
 
-  -d , --data         Directory of blastp outputs, a blastp output or a filtered blastp ourput
+  -d , --data         Directory containing data or a data file for the corresponding step
 
 Required if --start equals to 'clustering' or 'selection':
   -f , --fasta-cand   Multi fasta of protein sequences
@@ -63,7 +64,7 @@ Quick usage with default parameters (this start the pipeline with a blastp rathe
 python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml
 ```
 
-## Blastp/Hmmsearch
+## start with Blastp or Hmmsearch
 
 Blastp:
 
@@ -77,9 +78,11 @@ Hmmsearch:
 python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --start hmmsearch
 ```
 
-## Filter: modifies the filtering options for blastp and hmmsearch outputs
+## Filter
 
-### Blastp
+### modifies the filtering options for blastp and hmmsearch outputs
+
+#### Blastp
 
 ```
 python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --id 30 --cov 80 --min-len 200 --max-len 1000 --tax ABE
@@ -87,7 +90,7 @@ python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --id 30 --co
 
 The `--tax` options is used to set the list of superkingdom to keep during the filtering step. Each letter correspond to a superkingdom (A: Archaea, B: Bacteria, E:Eukaryota).
 
-### hmmsearch
+#### hmmsearch
 
 ```
 python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --cov 80 --min-len 200 --max-len 1000 --tax ABE
@@ -100,6 +103,16 @@ Exemple for a treshold of 120 for the full sequence score:
 ```
 python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --hmm-score 120 --cov 80 --min-len 200 --max-len 1000 --tax ABE
 ```
+
+### Start at the Filter step
+
+`-q` can be either a set of sequences or a hmm profile
+
+```
+python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml -d unfiltered_data
+```
+
+`unfiletered_data` could be a directory containing the blastp or hmmsearch outputs. Or directly a blastp or hmmsearch output.
 
 ## Clustering
 
