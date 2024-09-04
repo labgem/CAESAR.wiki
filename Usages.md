@@ -26,7 +26,7 @@ Search options:
 
 Clustering options:
   --cluster-id        Identity cutoff for the clustering [default: 80.0]
-  --cluster-cov       Minimum coverage of cluster member sequence
+  --cluster-cov       Minimum coverage of cluster member sequence [default: 80.0]
 
 Candidates selection options:
   --gc                Target GC percentage to decide between candidates [default: 50.0]
@@ -104,20 +104,64 @@ Exemple for a treshold of 120 for the full sequence score:
 python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --hmm-score 120 --cov 80 --min-len 200 --max-len 1000 --tax ABE
 ```
 
-### Start at the Filter step
+### start at the Filter step
 
-`-q` can be either a set of sequences or a hmm profile
+`-q` can be either a set of sequences or a hmm profile.
 
 ```
-python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml -d unfiltered_data
+python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml -d unfiltered_data --start filter
 ```
 
 `unfiletered_data` could be a directory containing the blastp or hmmsearch outputs. Or directly a blastp or hmmsearch output.
 
 ## Clustering
 
-## Candidate Selection
+### modifies the clustering options
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --cluster-id 80 --cluster-cov 80
+```
+
+### start at the clustering step
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --cluster-id 80 --cluster-cov 80 -d filtered_data.tsv -f filtered_sequences.fasta --sources sources.txt --start clustering
+```
+
+## Candidates Selection
+
+### modifies the candidates selection options
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --gc 50 -n 1
+```
+
+### start at clustering step
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -d filtered_data.tsv -f filtered_sequences.fasta --sources sources.txt --clusters clusters.tsv --start selection
+```
 
 ## Phylogeny options
+
+### don't perform the step
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -p 0
+```
+
+### use all the filtered sequences
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -p 1 -r 0
+```
+
+### use only the representative sequence of each clusters
+
+```
+python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -p 1 -r 1
+```
+
+NB: `-p 1` and `-r 1` are the default parameters value.
 
 ## update option
