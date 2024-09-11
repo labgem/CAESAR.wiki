@@ -49,6 +49,12 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
+### Example of modifying blastp options:
+
+```
+python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml --id 55 --cov 90 --min-len 150 --max-len 400 --tax AB
+```
+
 ## Starts with a Hmmsearch step
 
 ### Quick Usage
@@ -97,9 +103,19 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
+## Example of modifying hmmsearch options:
+
+```
+python ./CAESAR/set_caesar.py hmmsearch -q reference_profile.hmm -c config.yml --score 125 --cov 90 --min-len 150 --max-len 400 --tax AB
+```
+
 # Starts at the Filter step
 
-## options
+**It is not possible to give as input a directory containing both blastp output and .domtblout files without generating an error.**
+
+The blastp output must be formatted as with the diamond software with the option: `--outfmt 6 qseqid qlen sseqid slen length pident qcovhsp positive mismatch gaps evalue`.
+
+The filter options are the same as for blastp and hmmsearch, as they are used at this step. The `--id` and `--score` options are mutually exclusive.
 
 ```
 usage: set_caesar.py filter [-h] [-o] [-t] -c  -q  -d  [--id  | --score ] [--cov] [--min-len] [--max-len] [--tax] [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
