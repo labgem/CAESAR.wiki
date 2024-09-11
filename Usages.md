@@ -157,9 +157,13 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-# Starts at the Clustering step
+Example of Usage:
 
-## options
+```
+python ./CAESAR/set_caesar.py hmmsearch -q references_sequences.fasta -c config.yml -d data_directory
+```
+
+# Starts at the Clustering step
 
 ```
 usage: set_caesar.py clustering [-h] [-o] [-t] -c  -q  [-d] -f  --sources  [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
