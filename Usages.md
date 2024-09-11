@@ -1,54 +1,47 @@
-# Options
+# Complete Workflow
+
+## Starts with a Blastp step
+
+### Quick Usage
 
 ```
-usage: set_caesar.py -c -q [ options ]
+python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml
+```
+
+### Options
+
+```
+usage: set_caesar.py blastp [-h] [-o] [-t] [-m] -c  -q  [--id] [--cov] [--min-len] [--max-len] [--tax] [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
 
 options:
   -h, --help          show this help message and exit
-  -o , --outdir       Output directory [default: './']
-  -s , --start        Selects the inital step: 'blastp', 'hmmsearch', 'filter', 'clustering' or 'selection' [default: 'blastp']
-  -t , --threads      Number of CPU threads for diamond and hmmsearch processes [default: 4]
-  -m , --mem          Memory limit for diamond process [default: '4G']
+  -o , --outdir       output directory [default: ./]
+  -t , --threads      number of cpu threads [default: 6]
+  -m , --mem          memory limit for the clustering step [default: 4G]
 
 Mandatory inputs:
-  -c , --config       Configuration file
-  -q , --query        Set of reference sequences or hmm file if --start 'hmmsearch'
+  -c , --config       the yaml config file
+  -q , --query        set of reference sequences
 
-Search options:
-  --id is used only if --start is 'blastp', --hmm-score is used only if --start is 'hmmsearch'
-
-  --id                Retains only candidates above the specified percentage of sequence identity [default: 30.0]
-  --cov               Retains only candidates above the specified percentage of query cover [default: 80.0]
-  --min-len           Retains only candidates above the specified sequence length [default: 200]
-  --max-len           Retains only candidates below the specified sequence length [default: 1000]
+Blastp options:
+  --id                retains only sequences above the specified percentage of sequence identity [default: 30.0]
+  --cov               retains only sequences above the specified percentage of query cover [default: 80.0]
+  --min-len           retains only sequences above the specified sequence length [default: 200]
+  --max-len           retains only sequences below the specified sequence length [default: 200]
   --tax               Superkingdom filter, A: Archaea, B: Bacteria and E: Eukaryota [default: 'ABE']
-  --hmm-score         Treshold of the the full sequence score [default: 0.0]
 
 Clustering options:
-  --cluster-id        Identity cutoff for the clustering [default: 80.0]
-  --cluster-cov       Minimum coverage of cluster member sequence [default: 80.0]
+  --cluster-id        identity cutoff for the clustering [default: 80.0]
+  --cluster-cov       minimum coverage of cluster member sequence
 
 Candidates selection options:
-  --gc                Target GC percentage to decide between candidates [default: 50.0]
   -n , --nb-cand      maximum number of candidate per cluster [default: 1]
-  --cov-per-cluster   Uses a percentage of each cluster as maximum number of candidates rather than a given number
+  --cov-per-cluster   uses a percentage of each cluster as maximum number of candidates rather than a given number
+  --gc                target GC percentage to decide between candidates [default: 50.0]
 
 Phylogeny options:
   -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
-  -r , --reduce       1: Builds the tree using only the representative sequences of each cluster, 0: uses all the sequences [default: 1]
-
-Required if --start equals to 'filter', 'clustering' or 'selection':
-  if starts is 'filter', could be a directory containing data from blastp/hmmsearch, or directly an output file from blastp/hmmsearch
-  if starts is 'clustering' or 'selection', the given must be a filtered data file from the filter step (or with the same format)
-
-  -d , --data         Directory containing data or a data file for the corresponding step
-
-Required if --start equals to 'clustering' or 'selection':
-  -f , --fasta-cand   Multi fasta of protein sequences
-  --sources           Sources file indicating the sources database of each sequences
-
-Required if --start equals to 'selection':
-  --clusters          clusters tsv file
+  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
 
 Exclude some protein ids:
   Can be used to re-run pipeline and try to get other candidates
@@ -56,112 +49,167 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-# Usages
+## Starts with a Hmmsearch step
 
-Quick usage with default parameters (this start the pipeline with a blastp rather than hmmsearch=:
-
-```
-python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml
-```
-
-## start with Blastp or Hmmsearch
-
-Blastp:
+### Quick Usage
 
 ```
-python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml
+python ./CAESAR/set_caesar.py hmmsearch -q reference_profile.hmm -c config.yml
 ```
 
-Hmmsearch:
+### Options
 
 ```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --start hmmsearch
+usage: set_caesar.py hmmsearch [-h] [-o] [-t] -c  -q  [--score] [--cov] [--min-len] [--max-len] [--tax] [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
+
+options:
+  -h, --help          show this help message and exit
+  -o , --outdir       output directory [default: ./]
+  -t , --threads      number of cpu threads [default: 6]
+
+Mandatory inputs:
+  -c , --config       the yaml config file
+  -q , --query        hmm file
+
+Hmmsearch options:
+  --score             retains only sequences above the specified full sequence score [default: 0.0]
+  --cov               retains only sequences above the specified percentage of hmm profile cover [default: 80.0]
+  --min-len           retains only sequences above the specified sequence length [default: 200]
+  --max-len           retains only sequences below the specified sequence length [default: 200]
+  --tax               Superkingdom filter, A: Archaea, B: Bacteria and E: Eukaryota [default: 'ABE']
+
+Clustering options:
+  --cluster-id        identity cutoff for the clustering [default: 80.0]
+  --cluster-cov       minimum coverage of cluster member sequence
+
+Candidates selection options:
+  -n , --nb-cand      maximum number of candidate per cluster [default: 1]
+  --cov-per-cluster   uses a percentage of each cluster as maximum number of candidates rather than a given number
+  --gc                target GC percentage to decide between candidates [default: 50.0]
+
+Phylogeny options:
+  -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
+  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+
+Exclude some protein ids:
+  Can be used to re-run pipeline and try to get other candidates
+
+  -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-## Filter
+# Starts at the Filter step
 
-### modifies the filtering options for blastp and hmmsearch outputs
-
-#### Blastp
+## options
 
 ```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --id 30 --cov 80 --min-len 200 --max-len 1000 --tax ABE
+usage: set_caesar.py filter [-h] [-o] [-t] -c  -q  -d  [--id  | --score ] [--cov] [--min-len] [--max-len] [--tax] [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
+
+options:
+  -h, --help          show this help message and exit
+  -o , --outdir       output directory [default: ./]
+  -t , --threads      number of cpu threads [default: 6]
+
+Mandatory inputs:
+  -c , --config       the yaml config file
+  -q , --query        set of reference sequences or hmm file
+  -d , --data         directory containing tsv file from diamond blastp or .domtblout file from hmmsearch
+
+Filter options:
+  --id                retains only sequences above the specified percentage of sequence identity [default: 30.0]
+  --score             retains only sequences above the specified full sequence score [default: 0.0]
+  --cov               retains only sequences above the specified percentage of query cover or hmm profile cover [default: 80.0]
+  --min-len           retains only sequences above the specified sequence length [default: 200]
+  --max-len           retains only sequences below the specified sequence length [default: 200]
+  --tax               Superkingdom filter, A: Archaea, B: Bacteria and E: Eukaryota [default: 'ABE']
+
+Clustering options:
+  --cluster-id        identity cutoff for the clustering [default: 80.0]
+  --cluster-cov       minimum coverage of cluster member sequence
+
+Candidates selection options:
+  -n , --nb-cand      maximum number of candidate per cluster [default: 1]
+  --cov-per-cluster   uses a percentage of each cluster as maximum number of candidates rather than a given number
+  --gc                target GC percentage to decide between candidates [default: 50.0]
+
+Phylogeny options:
+  -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
+  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+
+Exclude some protein ids:
+  Can be used to re-run pipeline and try to get other candidates
+
+  -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-The `--tax` options is used to set the list of superkingdom to keep during the filtering step. Each letter correspond to a superkingdom (A: Archaea, B: Bacteria, E:Eukaryota).
+# Starts at the Clustering step
 
-#### hmmsearch
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --cov 80 --min-len 200 --max-len 1000 --tax ABE
-```
-
-By default the `--hmm-score` option is set to 0.0 so to filter results in the .domtblout from hmmsearch, only the size of the sequence and the hmm coverage (calculates for the entire sequence) are used. If another value is given at `--hmm-score` the full sequence score is also used to filter the results.
-
-Exemple for a treshold of 120 for the full sequence score:
+## options
 
 ```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --hmm-score 120 --cov 80 --min-len 200 --max-len 1000 --tax ABE
+usage: set_caesar.py clustering [-h] [-o] [-t] -c  -q  [-d] -f  --sources  [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
+
+options:
+  -h, --help          show this help message and exit
+  -o , --outdir       output directory [default: ./]
+  -t , --threads      number of cpu threads [default: 6]
+
+Mandatory inputs:
+  -c , --config       the yaml config file
+  -q , --query        set of reference sequences or hmm file
+  -d , --data         file formatted as filetered_data.tsv returned by the filter step
+  -f , --fasta-cand   multi fasta file
+  --sources           file indicating the sources database of each sequences
+
+Clustering options:
+  --cluster-id        identity cutoff for the clustering [default: 80.0]
+  --cluster-cov       minimum coverage of cluster member sequence
+
+Candidates selection options:
+  -n , --nb-cand      maximum number of candidate per cluster [default: 1]
+  --cov-per-cluster   uses a percentage of each cluster as maximum number of candidates rather than a given number
+  --gc                target GC percentage to decide between candidates [default: 50.0]
+
+Phylogeny options:
+  -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
+  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+
+Exclude some protein ids:
+  Can be used to re-run pipeline and try to get other candidates
+
+  -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-### start at the Filter step
+# Starts at the Candidate Selection step
 
-`-q` can be either a set of sequences or a hmm profile.
-
-```
-python /CAESAR/set_caesar.py -q references_sequences.fasta -c config.yml -d unfiltered_data --start filter
-```
-
-`unfiletered_data` could be a directory containing the blastp or hmmsearch outputs. Or directly a blastp or hmmsearch output.
-
-## Clustering
-
-### modifies the clustering options
+## options
 
 ```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --cluster-id 80 --cluster-cov 80
+usage: set_caesar.py selection [-h] [-o] [-t] -c  -q  [-d] -f  --sources  --clusters  [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
+
+options:
+  -h, --help          show this help message and exit
+  -o , --outdir       output directory [default: ./]
+  -t , --threads      number of cpu threads [default: 6]
+
+Mandatory inputs:
+  -c , --config       the yaml config file
+  -q , --query        set of reference sequences or hmm file
+  -d , --data         file formatted as filetered_data.tsv returned by the filter step
+  -f , --fasta-cand   multi fasta file
+  --sources           file indicating the sources database of each sequences
+  --clusters          clusters tsv file
+
+Candidates selection options:
+  -n , --nb-cand      maximum number of candidate per cluster [default: 1]
+  --cov-per-cluster   uses a percentage of each cluster as maximum number of candidates rather than a given number
+  --gc                target GC percentage to decide between candidates [default: 50.0]
+
+Phylogeny options:
+  -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
+  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+
+Exclude some protein ids:
+  Can be used to re-run pipeline and try to get other candidates
+
+  -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
-
-### start at the clustering step
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --cluster-id 80 --cluster-cov 80 -d filtered_data.tsv -f filtered_sequences.fasta --sources sources.txt --start clustering
-```
-
-## Candidates Selection
-
-### modifies the candidates selection options
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml --gc 50 -n 1
-```
-
-### start at clustering step
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -d filtered_data.tsv -f filtered_sequences.fasta --sources sources.txt --clusters clusters.tsv --start selection
-```
-
-## Phylogeny options
-
-### don't perform the step
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -p 0
-```
-
-### use all the filtered sequences
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -p 1 -r 0
-```
-
-### use only the representative sequence of each clusters
-
-```
-python /CAESAR/set_caesar.py -q reference_pattern.hmm -c config.yml -p 1 -r 1
-```
-
-NB: `-p 1` and `-r 1` are the default parameters value.
-
-## update option
