@@ -31,6 +31,20 @@ Target_name               -            676 Query_name           -            534
 
 # Filter step outputs
 
+## filtered_sequences.fasta
+
+This is simply a fasta file containing all the sequences that have passed the filter.
+
+## filtered_data.tsv
+
+The format and content of this file depend on the previous step.
+
+### after blastp step
+
+
+
+### after hmmsearch step
+
 # Clustering step outputs
 
 # Candidate Selection outputs
