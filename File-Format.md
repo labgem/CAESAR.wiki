@@ -24,8 +24,8 @@ Made with HMMER, it returns .domtbl file with the options `--domtblout`.
 #                                                                                 --- full sequence --- -------------- this domain -------------   hmm coord   ali coord   env coord
 # target name             accession   tlen query name           accession   qlen   E-value  score  bias   #  of  c-Evalue  i-Evalue  score  bias  from    to  from    to  from    to  acc description of target
 #     ------------------- ---------- ----- -------------------- ---------- ----- --------- ------ ----- --- --- --------- --------- ------ ----- ----- ----- ----- ----- ----- ----- ---- ---------------------
-Target_name               -            646 Query_name           -            534   1.5e-57  200.3   0.0   1   1   4.1e-60     2e-57  199.9   0.0     8   529    72   615    55   619 0.80 Description
-Target_name               -            676 Query_name           -            534   7.5e-39  138.6   0.0   2   2   4.5e-20   2.3e-17   67.7   0.0   298   455   405   561   391   585 0.80 Description
+Target_id                 -            646 Query_name           -            534   1.5e-57  200.3   0.0   1   1   4.1e-60     2e-57  199.9   0.0     8   529    72   615    55   619 0.80 Description
+Target_id                 -            676 Query_name           -            534   7.5e-39  138.6   0.0   2   2   4.5e-20   2.3e-17   67.7   0.0   298   455   405   561   391   585 0.80 Description
 
 ```
 
@@ -41,12 +41,39 @@ The format and content of this file depend on the previous step.
 
 ### after blastp step
 
-
+The file have the same format as the [match.tsv](https://github.com/labgem/CAESAR/wiki/File-Format#blastp-output---matchestsv), it contains only the corresponding lines of the sequences in the `filtered_sequences.fasta`
 
 ### after hmmsearch step
 
+The format is: `Target_id  Target_len  Query_name  full_sequence_score  full_sequence_evalue  coverage`, e.g:
+
+```TSV
+Target_id	510	Query_name	134.8	1.10e-37	96.0
+Target_id	485	Query_name	301.0	4.80e-88	86.0
+Target_id	485	Query_name	128.0	1.20e-35	85.0
+Target_id	556	Query_name	447.1	2.50e-132	97.0
+Target_id	615	Query_name	363.4	5.70e-107	97.0
+```
+
+## sources.txt
+
+This file indicates the sources database of each filtered sequences. The `db_name` is extract from the `configuration file` formatted as show  in the [README](https://github.com/labgem/CAESAR)
+
+```
+Target_id db_name
+Target_id db_name
+Target_id db_name
+```
+
 # Clustering step outputs
 
+The clustering is made with diamond, it returns a tsv file, with two colunms, the 1st correspond to the representative sequence of a cluster, the 2nd is a member of this cluster (so for each cluster, in one line, the two columns are identical), e.g:
+
+```TSV
+representative_sequence member
+```
+
 # Candidate Selection outputs
+
 
 # Phylogeny step outputs
