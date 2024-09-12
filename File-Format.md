@@ -75,5 +75,65 @@ representative_sequence member
 
 # Candidate Selection outputs
 
+The candidate selection step, creates a directory for each candidate category, the categories are extract from the `configuration file` with the `candidate_selection` key. In the [README](https://github.com/labgem/CAESAR) the categories are:
+- strain_library
+- order
+- other
+
+Therefore, the directories `strain_library`, `order` and `other` are created by the candidate selection step. Each directory contains the same files.
+
+## all_candidates.faa & all_candidates.fna
+
+The protein sequences and the nucleic sequences (if the database was indicates in the `configuration file` for the nucleic sequences).
+
+## all_candidates.tsv
+
+File containing information on selected candidates.
+
+- `Candidate`: Id of the candidate, e.g: E3PY99
+- `Cluster`: Cluster's representative sequence, e.g: GUT_GENOME000603_02840
+- `Cluster_size`: Number of sequences in the cluster, e.g: 4
+- `Sources`: The database from which the cluster sequences were come from, e.g: uniprot gut_genome
+- `Organism`: The organism, e.g: Acetoanaerobium sticklandii (strain ATCC 12662 / DSM 519 / JCM 1433 / CCUG 9281 / NCIMB 10654 / HF)
+- `Tax_id`: The taxonomic id, e.g: 499177
+- `EMBL-GenBank-DDBJ_CDS`: DNA sequence id, e.g: CBH21414.1
+- `GC`: GC percentage, e.g: 36.7
+- `Query`: The Query name
+- `id`: Identity percentage with the query, e.g: 43.9
+- `cov`: Coverage percentage with the query, e.g: 98.8
+- `positives`: Fraction of residues for which the alignment scores have positive values, e.g: 63.5
+- `mismatch`: Fraction of mismatch, e.g: 47.0
+- `gaps`: Fraction of gaps, e.g: 9.1
+- `e-value`: e-value, e.g: 2.03e-94
+- `Selection_type`: selection criteria in regard to the strain_library, can be `tax_id`, `species`, `home_strain`, `order`, e.g: `home_strain`
+- `Strain_library_organism`: The strain_library organism which has matched the sequence, e.g: Clostridium sticklandii
+- `Strain_library_tax_id`: The taxonomic id of the organism which has matched the sequence, e.g: 1511
+- `Collection`: Microorganism Collection, e.g: DSMZ
+- `Collection_id`: The id in the Collection, e.g: 519
+
+## all_candidates_ids.txt
+
+This file is write in the same location that the category directories. It lists the ids of all candidates, this list can be used with the `--update` option of a run on the same references or profile hmm. 
+
+## review_reference_sequences.tsv
+
+This file is write in the same location that the category directories. It lists the reference sequences and indicates the number of candidates retrieved by this sequence (only the one that has passed the filter, the candidate is only counted if its lowest e-value is with this reference). It also indicates how many of these candidates have been selected.
+
+```
+Reference  Total  Selected
+RefA       1567   32
+```
 
 # Phylogeny step outputs
+
+## representatives_seqs.fasta & representatives_seqs_msa.fasta
+
+The `representative_seqs.fasta` contains the sequences of each cluster representative sequence, This file is given to mafft in order to build a multiple sequences alignment named `representatives_seqs_msa.fasta`.
+
+NB: If the value of `--reduce` option is set to `0`, all the filtered sequences are used to build the MSA and is named `filtered_sequences_msa.fasta`
+
+## representative_seqs.tree
+
+Phylogenetic tree in newick format build with FastTree.
+
+NB: If the value of `--reduce` option is set to `0`, all the filtered sequences are used to build the MSA and the tree build with this MSA is named `filtered_seqs.tree`
