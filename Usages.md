@@ -183,8 +183,8 @@ python ./CAESAR/set_caesar.py filter -q references_sequences.fasta -c config.yml
 # Start at the Clustering step
 
 To start at this step, the user must specify 2 files (these are usually written by the previous step):
-- a [fasta file](https://github.com/labgem/CAESAR/wiki/File-Format#sourcestxt) with the `f` option
-- a [text file](https://github.com/labgem/CAESAR/wiki/File-Format#sourcestxt) with the `--sources` option
+- a [fasta file](https://github.com/labgem/CAESAR/wiki/File-Format#filtered_sequencesfasta) with the `f` option
+- a [text file](https://github.com/labgem/CAESAR/wiki/File-Format#filtered_datatsv) with the `--sources` option
 
 a third optional file can be given:
 - a [tsv file](https://github.com/labgem/CAESAR/wiki/File-Format#filtered_datatsv) with the `-d` option
