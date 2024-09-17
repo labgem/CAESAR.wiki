@@ -16,7 +16,7 @@ Ref_id	317	Target_id	321	315	40.3	96.5	183	165	23	5.27e-67
 Ref_id	317	Target_id	308	305	39.3	95.9	175	177	8	1.43e-66
 ```
 
-# Hmmsearch output - hits.dombtbl
+# Hmmsearch output - hits.domtbl
 
 Made with HMMER, it returns .domtbl file with the options `--domtblout`.
 
