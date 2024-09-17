@@ -313,4 +313,4 @@ This option can be used ton re-run a worflow and retrieves new candidates or sim
 python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml -u update_file
 ```
 
-The file must contains one sequence id per line like the [all_candidates.txt](python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml) written by CAESAR.
+The file must contains one sequence id per line like the [all_candidates.txt](https://github.com/labgem/CAESAR/wiki/File-Format#all_candidates_idstxt) written by CAESAR.
