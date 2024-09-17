@@ -160,7 +160,7 @@ Exclude some protein ids:
 Example of Usage:
 
 ```
-python ./CAESAR/set_caesar.py hmmsearch -q references_sequences.fasta -c config.yml -d data_directory
+python ./CAESAR/set_caesar.py filter -q references_sequences.fasta -c config.yml -d data_directory
 ```
 
 # Starts at the Clustering step
