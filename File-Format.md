@@ -115,6 +115,12 @@ File containing information on selected candidates.
 
 This file is write in the same location that the category directories. It lists the ids of all candidates, this list can be used with the `--update` option of a run on the same references or profile hmm. 
 
+```
+candidate1
+candidate2
+candidate3
+```
+
 ## review_reference_sequences.tsv
 
 This file is write in the same location that the category directories. It lists the reference sequences and indicates the number of candidates retrieved by this sequence (only the one that has passed the filter, the candidate is only counted if its lowest e-value is with this reference). It also indicates how many of these candidates have been selected.
