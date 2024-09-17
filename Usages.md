@@ -1,6 +1,23 @@
+The CAESAR workflow consists of five consecutive steps:
+- Search step (blastp or hmmsearch)
+- Filter step
+- Clustering step
+- Candidate selection step
+- Phylogenetic step
+
+CAESAR have five subcommands, each corresponding to an entry point:
+- blastp
+- hmmsearch
+- filter
+- clsutering
+
+NB: It's not possible to perform only the phylogenetic step
+
 # Complete Workflow
 
-## Starts with a Blastp step
+To perform a complete workflow, just start at the search step with a `blastp` or a `hmmsearch`.
+
+## Start with a Blastp step
 
 ### Quick Usage
 
@@ -49,13 +66,13 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-### Example of modifying blastp options:
+### Example of modifying blastp options
 
 ```
 python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml --id 55 --cov 90 --min-len 150 --max-len 400 --tax AB
 ```
 
-## Starts with a Hmmsearch step
+## Start with a Hmmsearch step
 
 ### Quick Usage
 
@@ -103,17 +120,17 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-## Example of modifying hmmsearch options:
+## Example of modifying hmmsearch options
 
 ```
 python ./CAESAR/set_caesar.py hmmsearch -q reference_profile.hmm -c config.yml --score 125 --cov 90 --min-len 150 --max-len 400 --tax AB
 ```
 
-# Starts at the Filter step
+# Start at the Filter step
 
-**It is not possible to give as input a directory containing both blastp output and .domtblout files without generating an error.**
+**It is not possible to give as input a directory containing both blastp output and .domtbl files without generating an error.**
 
-The blastp output must be formatted as with the diamond software with the option: `--outfmt 6 qseqid qlen sseqid slen length pident qcovhsp positive mismatch gaps evalue`.
+The [blastp output](https://github.com/labgem/CAESAR/wiki/File-Format#blastp-output---matchestsv) must be formatted as with the diamond software with the option: `--outfmt 6 qseqid qlen sseqid slen length pident qcovhsp positive mismatch gaps evalue`.
 
 The filter options are the same as for blastp and hmmsearch, as they are used at this step. The `--id` and `--score` options are mutually exclusive.
 
@@ -163,7 +180,24 @@ Example of Usage:
 python ./CAESAR/set_caesar.py filter -q references_sequences.fasta -c config.yml -d data_directory
 ```
 
-# Starts at the Clustering step
+# Start at the Clustering step
+
+To start at this step, the user must specify 2 files (these are usually written by the previous step):
+- a [fasta file](https://github.com/labgem/CAESAR/wiki/File-Format#sourcestxt) with the `f` option
+- a [text file](https://github.com/labgem/CAESAR/wiki/File-Format#sourcestxt) with the `--sources` option
+
+a third optional file can be given:
+- a [tsv file](https://github.com/labgem/CAESAR/wiki/File-Format#filtered_datatsv) with the `-d` option
+
+Checks the [File format](https://github.com/labgem/CAESAR/wiki/File-Format) page to find out more about these files
+
+## Quick usage
+
+```
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file
+```
+
+## Options
 
 ```
 usage: set_caesar.py clustering [-h] [-o] [-t] -c  -q  [-d] -f  --sources  [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
@@ -199,7 +233,22 @@ Exclude some protein ids:
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
 
-# Starts at the Candidate Selection step
+## Example of modifying clustering options
+
+```
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file --cluster-id 70 --cluster-cov 70
+```
+
+# Start at the Candidate Selection step
+
+In addition to the `-f` and `--sources` another inputs is required:
+- a [clusters tsv file](https://github.com/labgem/CAESAR/wiki/File-Format#clustering-step-outputs) with the `--clusters` option
+
+## Quick usage
+
+```
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file --clusters clusters_file
+```
 
 ## options
 
@@ -233,3 +282,35 @@ Exclude some protein ids:
 
   -u , --update       File containing the list of proteins ids not to be selected as candidates
 ```
+
+## Example of modifying candidates selection options
+
+```
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file --clusters clusters_file -n 2 --gc 55
+```
+
+# Others options
+
+## Phylogeny options
+
+For each subcommand two options are available for the phylogeny step:
+
+```
+Phylogeny options:
+  -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
+  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+```
+
+If you don't want perform this step, simply set `-p` to `0`. If you want to use all the filtered sequences to builds the tree, simply set `-r` to `0` and keep `-p` to `1`. 
+
+NB: If `-r` is set to `0`, this can lead to the builds of a multiple alignment and a phylogenetic tree of a very large number of sequences. This can result in a tree that is difficult to read, or even cause its build to fail.
+
+## Update
+
+This option can be used ton re-run a worflow and retrieves new candidates or simply excludes some sequences. It's available with all subcommands.
+
+```
+python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml -u update_file
+```
+
+The file must contains one sequence id per line like the [all_candidates.txt](python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml) written by CAESAR.
