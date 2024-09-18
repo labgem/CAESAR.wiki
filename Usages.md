@@ -302,7 +302,7 @@ For each subcommand two options are available for the phylogeny step:
 ```
 Phylogeny options:
   -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
-  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+  -r , --reduce       1: builds the tree using only the representative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
 ```
 
 If you don't want perform this step, simply set `-p` to `0`. If you want to use all the filtered sequences to builds the tree, simply set `-r` to `0` and keep `-p` to `1`. 
