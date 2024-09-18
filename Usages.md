@@ -17,7 +17,7 @@ NB: It's not possible to perform only the phylogenetic step
 
 To perform a complete workflow, just start at the search step with a `blastp` or a `hmmsearch`.
 
-## Start with a Blastp step
+## Start with a Blastp
 
 ### Quick Usage
 
@@ -72,7 +72,7 @@ Exclude some protein ids:
 python ./CAESAR/set_caesar.py blastp -q references_sequences.fasta -c config.yml --id 55 --cov 90 --min-len 150 --max-len 400 --tax AB
 ```
 
-## Start with a Hmmsearch step
+## Start with a Hmmsearch
 
 ### Quick Usage
 
