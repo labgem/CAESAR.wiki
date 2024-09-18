@@ -255,7 +255,7 @@ python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config
 ## options
 
 ```
-usage: set_caesar.py selection [-h] [-o] [-t] -c  -q  [-d] -f  --sources  --clusters  [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
+usage: set_caesar.py selection [-h] [-o] [-t] -c  -q  -f  --sources  --clusters  [-d] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
 
 options:
   -h, --help          show this help message and exit
@@ -265,10 +265,12 @@ options:
 Mandatory inputs:
   -c , --config       the yaml config file
   -q , --query        set of reference sequences or hmm file
-  -d , --data         file formatted as filetered_data.tsv returned by the filter step
   -f , --fasta-cand   multi fasta file
   --sources           file indicating the sources database of each sequences
   --clusters          clusters tsv file
+
+Optional data:
+  -d , --data         file formatted as filetered_data.tsv returned by the filter step
 
 Candidates selection options:
   -n , --nb-cand      maximum number of candidate per cluster [default: 1]
@@ -277,7 +279,7 @@ Candidates selection options:
 
 Phylogeny options:
   -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
-  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+  -r , --reduce       1: builds the tree using only the representative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
 
 Exclude some protein ids:
   Can be used to re-run pipeline and try to get other candidates
