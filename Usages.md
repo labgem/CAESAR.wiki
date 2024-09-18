@@ -145,7 +145,7 @@ options:
 Mandatory inputs:
   -c , --config       the yaml config file
   -q , --query        set of reference sequences or hmm file
-  -d , --data         directory containing tsv file from diamond blastp or .domtblout file from hmmsearch
+  -d , --data         directory containing tsv file from diamond blastp or .domtbl file from hmmsearch
 
 Filter options:
   --id                retains only sequences above the specified percentage of sequence identity [default: 30.0]
@@ -166,7 +166,7 @@ Candidates selection options:
 
 Phylogeny options:
   -p , --phylo        1: generate a msa and a phylogenetic tree, 0: does not perform the step [default: 1]
-  -r , --reduce       1: builds the tree using only the reprensentative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
+  -r , --reduce       1: builds the tree using only the representative sequences of each cluster, 0: uses all the filtered sequences [default: 1]
 
 Exclude some protein ids:
   Can be used to re-run pipeline and try to get other candidates
