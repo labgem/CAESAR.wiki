@@ -83,12 +83,13 @@ python ./CAESAR/set_caesar.py hmmsearch -q reference_profile.hmm -c config.yml
 ### Options
 
 ```
-usage: set_caesar.py hmmsearch [-h] [-o] [-t] -c  -q  [--score] [--cov] [--min-len] [--max-len] [--tax] [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
+usage: set_caesar.py hmmsearch [-h] [-o] [-t] [-m] -c  -q  [--score] [--cov] [--min-len] [--max-len] [--tax] [--cluster-id] [--cluster-cov] [-n  | --cov-per-cluster ] [--gc] [-p] [-r] [-u]
 
 options:
   -h, --help          show this help message and exit
   -o , --outdir       output directory [default: ./]
   -t , --threads      number of cpu threads [default: 6]
+  -m , --mem          memory limit for the clustering step [default: 4G]
 
 Mandatory inputs:
   -c , --config       the yaml config file
