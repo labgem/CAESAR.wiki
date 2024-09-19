@@ -194,7 +194,7 @@ Checks the [File format](https://github.com/labgem/CAESAR/wiki/File-Format) page
 ## Quick usage
 
 ```
-python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_file -f fasta_file --sources sources_file
 ```
 
 ## Options
@@ -238,7 +238,7 @@ Exclude some protein ids:
 ## Example of modifying clustering options
 
 ```
-python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file --cluster-id 70 --cluster-cov 70
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_file -f fasta_file --sources sources_file --cluster-id 70 --cluster-cov 70
 ```
 
 # Start at the Candidate Selection step
@@ -249,7 +249,7 @@ In addition to the `-f` and `--sources` another inputs is required:
 ## Quick usage
 
 ```
-python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file --clusters clusters_file
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_file -f fasta_file --sources sources_file --clusters clusters_file
 ```
 
 ## options
@@ -290,7 +290,7 @@ Exclude some protein ids:
 ## Example of modifying candidates selection options
 
 ```
-python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_directory -f fasta_file --sources sources_file --clusters clusters_file -n 2 --gc 55
+python ./CAESAR/set_caesar.py clustering -q references_sequences.fasta -c config.yml -d data_file -f fasta_file --sources sources_file --clusters clusters_file -n 2 --gc 55
 ```
 
 # Others options
